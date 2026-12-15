@@ -1,0 +1,11 @@
+.git
+.env
+node_modules
+*.log
+data/
+.prepared/
+.env.*
+.hakimi-secrets.json
+dist/
+plugins/
+__pycache__/

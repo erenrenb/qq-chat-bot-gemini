@@ -1,0 +1,18 @@
+{
+  "name": "dsh-profile-web",
+  "private": true,
+  "dependencies": {
+    "dsh-douyin-life": "file:./dsh-douyin-life.tgz",
+    "dsh-qq-access": "1.6.0"
+  },
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-web-app",
+        "dsh-qq-access",
+        "dsh-douyin-life"
+      ]
+    }
+  }
+}

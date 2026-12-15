@@ -1,0 +1,38 @@
+services:
+  hakimi:
+    build: .
+    image: hakimi-qq-bot:local
+    container_name: hakimi-qq-bot
+    restart: unless-stopped
+    init: true
+    ports:
+      - "127.0.0.1:6099:6099"
+    environment:
+      - TZ=Asia/Shanghai
+      - GEMINI_API_KEY=${GEMINI_API_KEY:?Set GEMINI_API_KEY in the server .env}
+      - OPENAI_IMAGE_API_KEY=${OPENAI_IMAGE_API_KEY:-}
+      - OPENAI_IMAGE_BASE_URL=${OPENAI_IMAGE_BASE_URL:-}
+      - OPENAI_IMAGE_MODEL=${OPENAI_IMAGE_MODEL:-gpt-image-1}
+      - MINIMAX_API_KEY=${MINIMAX_API_KEY:-}
+      - MINIMAX_API_REGION=${MINIMAX_API_REGION:-cn}
+      - SILICONFLOW_API_KEY=${SILICONFLOW_API_KEY:-}
+      - QQ_SELF_ID=${QQ_SELF_ID:?Set QQ_SELF_ID in the server .env}
+      - QQ_OWNER_ID=${QQ_OWNER_ID:?Set QQ_OWNER_ID in the server .env}
+      - NAPCAT_WEBUI_TOKEN=${NAPCAT_WEBUI_TOKEN:-}
+      - HTTPS_PROXY=${HTTPS_PROXY:-}
+      - HTTP_PROXY=${HTTP_PROXY:-}
+      - NO_PROXY=${NO_PROXY:-localhost,127.0.0.1,.qq.com,.siliconflow.cn,.siliconflow.com}
+    volumes:
+      - ./data:/data
+      - ./data/qq:/app/.config/QQ
+      - ./data/napcat-config:/app/napcat/config
+    healthcheck:
+      test: ["CMD", "node", "/opt/hakimi/scripts/health.mjs"]
+      interval: 1m
+      timeout: 10s
+      retries: 3
+      start_period: 5m
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"

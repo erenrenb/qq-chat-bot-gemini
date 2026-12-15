@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+*.log
+*.tgz
+*.run
+*.run.tmp-*
+node_modules/
+__pycache__/
+.venv/
+.prepared/
+data/
+dist/
+dsh-home/
+keys/
+backups/

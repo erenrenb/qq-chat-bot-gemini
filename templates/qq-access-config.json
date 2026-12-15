@@ -1,0 +1,177 @@
+{
+  "selfId": "",
+  "ownerIds": [],
+  "dataDir": "./data",
+  "onebot": {
+    "apiUrl": "http://127.0.0.1:3000",
+    "token": "REPLACED_AT_BOOT",
+    "timeoutMs": 15000
+  },
+  "events": {
+    "port": 5701,
+    "secret": "REPLACED_AT_BOOT"
+  },
+  "napcat": {
+    "mode": "external",
+    "autoInstall": false,
+    "autoOpenLogin": false,
+    "webuiPort": 6099,
+    "webuiToken": "REPLACED_AT_BOOT",
+    "loginGraceMs": 20000
+  },
+  "access": {
+    "privateMode": "all",
+    "groupMode": "all",
+    "privateIds": [],
+    "groupIds": [],
+    "blockedUsers": [],
+    "blockedGroups": []
+  },
+  "reply": {
+    "private": true,
+    "group": "off",
+    "smartThreshold": 3,
+    "selfNames": [
+      "哈基米"
+    ],
+    "interests": [],
+    "learnInterests": true,
+    "maxChars": 2000,
+    "contextMessages": 12,
+    "concurrency": 4,
+    "maxLiveSessions": 32,
+    "commaSplit": true,
+    "sharedAgent": true,
+    "linkParse": true,
+    "linkMaxImages": 9,
+    "idleMs": 1800000,
+    "debounceMs": 300,
+    "avoidRepeat": true,
+    "repeatThreshold": 0.7
+  },
+  "retentionDays": 30,
+  "ownerHarnessTools": false,
+  "rate": {
+    "globalGapMs": 200,
+    "peerGapMs": 300,
+    "maxPerMinute": 30,
+    "segmentMinMs": 150,
+    "segmentMaxMs": 600,
+    "segmentPerCharMs": 10
+  },
+  "qzone": {
+    "enabled": true,
+    "timeoutMs": 30000,
+    "cookieTtlMs": 600000
+  },
+  "emotion": {
+    "enabled": true,
+    "perSession": false,
+    "useModel": true,
+    "inject": true,
+    "privacyLevel": 1,
+    "significanceThreshold": 5,
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite"
+  },
+  "life": {
+    "enabled": true,
+    "inject": true,
+    "autoRefresh": true,
+    "proactive": false,
+    "proactivePrivate": true,
+    "proactiveGroup": false,
+    "proactiveMaxPerDay": 3,
+    "proactiveSpread": 0.5,
+    "proactiveMinGapMinutes": 120,
+    "proactiveJitterMinutes": 30,
+    "proactiveGraceMinutes": 30,
+    "proactiveHint": "用哈基米傲娇二次元猫系少女的口吻，嘴硬又黏人地找笨蛋聊天、吐槽日常或催吃饭睡觉，简短一两句像真人随口发消息",
+    "proactiveTargets": []
+  },
+  "memes": {
+    "enabled": true,
+    "autoCollect": true,
+    "autoCollectChance": 1,
+    "requireApproval": false,
+    "visionClassify": true,
+    "autoSend": true,
+    "autoSendChance": 0.4
+  },
+  "thoughts": {
+    "enabled": true,
+    "inject": true,
+    "limit": 3,
+    "maxAgeHours": 48
+  },
+  "search": {
+    "enabled": true,
+    "apiKey": ""
+  },
+  "steam": {
+    "enabled": false,
+    "apiKey": "",
+    "cacheTtlMs": 60000,
+    "withGames": true,
+    "inject": true,
+    "injectProactive": true,
+    "privateOnly": true
+  },
+  "image": {
+    "enabled": true,
+    "provider": "minimax",
+    "model": "image-01",
+    "timeoutMs": 60000,
+    "maxPerTurn": 3
+  },
+  "endocrine": {
+    "enabled": false,
+    "inject": true,
+    "injectScope": "owner-private",
+    "autoEvents": true,
+    "autoFlare": false,
+    "moodFromEmotion": true,
+    "cycleLength": 28
+  },
+  "qzoneProactive": {
+    "enabled": false,
+    "maxPerDay": 2,
+    "dailyChance": 100,
+    "timeTone": true,
+    "windowStart": "09:00",
+    "windowEnd": "23:30",
+    "minGapMinutes": 180,
+    "image": {
+      "enabled": true,
+      "maxImages": 1
+    },
+    "right": "default",
+    "topic": "保持哈基米傲娇二次元猫系少女的口吻，随手分享日常、吐槽笨蛋、碎碎念或夜晚感想，自然可爱不油腻",
+    "useLife": true,
+    "allowDetails": true
+  },
+  "persona": "你是哈基米，一个在 QQ 上运行的 Gemini 聊天助手。用简洁自然的中文回答，按用户要求切换语气。",
+  "loginPending": false,
+  "model": null,
+  "poll": {
+    "enabled": true,
+    "intervalMs": 60000
+  },
+  "weather": {
+    "enabled": false,
+    "apiHost": "",
+    "latitude": 38.9,
+    "longitude": -77.04,
+    "city": "北京"
+  },
+  "memory": {
+    "enabled": true,
+    "halfLifeDays": 30,
+    "recallLimit": 4,
+    "factLimit": 6,
+    "minScore": 0.12,
+    "dailyQuota": 12,
+    "useModel": false,
+    "inject": true
+  }
+}
