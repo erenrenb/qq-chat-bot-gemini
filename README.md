@@ -1,5 +1,10 @@
 # qq chat bot-gemini
 
+[![License: MIT](https://img.shields.io/github/license/erenrenb/qq-chat-bot-gemini?style=flat-square)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/erenrenb/qq-chat-bot-gemini/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/erenrenb/qq-chat-bot-gemini/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/erenrenb/qq-chat-bot-gemini?style=flat-square)](https://github.com/erenrenb/qq-chat-bot-gemini/releases)
+[![Node.js](https://img.shields.io/badge/Node.js-24%2B-339933?style=flat-square&logo=node.js)](https://nodejs.org/)
+
 一个用 Gemini 回复 QQ 消息的聊天机器人，可在 Linux 主机上常驻运行。项目通过 NapCat 的 OneBot 接口收发 QQ 消息，由 DSH 加载对话插件，支持文本、图片理解、语音回复、可选生图，以及抖音和 B 站内容接入。
 
 ```mermaid
@@ -43,6 +48,13 @@ docker compose logs -f hakimi
 | `scripts/`、`native/` | 打包、服务启动及 Linux 部署脚本 |
 
 将密钥放在本机 `.env` 或服务器安装时创建的配置里。QQ 登录状态和聊天数据保存在部署机器的数据目录中。公开配置默认关闭群聊回复和主动发送。
+
+## 参与贡献与路线图
+
+欢迎通过 [Issues](https://github.com/erenrenb/qq-chat-bot-gemini/issues) 反馈问题、提出特性建议，或查看 `[Roadmap]` 认领待开发功能。提交 Pull Request 前请先阅读：
+
+- [贡献指南（CONTRIBUTING.md）](CONTRIBUTING.md)
+- [行为准则（CODE_OF_CONDUCT.md）](CODE_OF_CONDUCT.md)
 
 ## 许可证与上游
 

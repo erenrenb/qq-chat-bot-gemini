@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Check JavaScript / ESM syntax
+        run: |
+          for f in scripts/*.mjs patches/dsh-qq-access/index.mjs patches/dsh-qq-access/lib/*.mjs patches/dsh-qq-access/lib/endocrine/*.mjs; do
+            echo "Checking $f"
+            node --check "$f"
+          done
+
+      - name: Check Shell scripts syntax
+        run: |
+          for f in scripts/*.sh native/*.sh; do
+            echo "Checking $f"
+            bash -n "$f"
+          done
+
+      - name: Validate JSON templates
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            for (const f of ['templates/package.json', 'templates/qq-access-config.json', 'plugins/dsh-douyin-life/package.json']) {
+              JSON.parse(fs.readFileSync(f, 'utf8'));
+              console.log('Valid JSON:', f);
+            }
+          "
+
+      - name: Run unit tests
+        run: |
+          if [ -d tests ] && ls tests/*.test.mjs >/dev/null 2>&1; then
+            node --test tests/*.test.mjs
+          else
+            echo "No unit tests present yet."
+          fi

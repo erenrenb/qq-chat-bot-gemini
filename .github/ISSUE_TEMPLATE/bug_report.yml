@@ -1,0 +1,42 @@
+name: Bug 报告
+description: 反馈程序缺陷、部署异常或消息处理错误
+title: "fix: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈问题！请务必对日志中的 API Key、QQ 号、Token 与 Cookie 做脱敏处理。
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 简明扼要地描述你遇到的异常现象。
+      placeholder: 例如：群聊中拍一拍机器人没有收到响应。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 复现步骤
+      description: 请列出能够稳定复现该问题的操作步骤。
+      placeholder: |
+        1. 启动容器或原生服务
+        2. 在群聊中执行 ...
+        3. 观察日志输出 ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 部署方式（Docker / Ubuntu 原生）、Node.js 版本、操作系统等。
+      placeholder: 例如：Ubuntu 24.04 AMD64 + Docker Compose + Node.js 24
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 脱敏日志或截图
+      description: 请粘贴关键报错日志（切勿包含真实密钥或账号）。
+      render: text
