@@ -430,7 +430,9 @@ export function segmentsText(message) {
 /**
  * 把 OneBot 的「拍一拍」通知转成一条普通入站消息。
  *
- * 拍一拍是 post_type: "notice" / notice_type: "poke"，不是 message ——
+ * OneBot v11 标准的拍一拍是两级字段：
+ *   post_type: "notice" / notice_type: "notify" / sub_type: "poke"
+ * （少数非标准或旧实现会扁平化为 notice_type: "poke"，这里一并兼容），不是 message ——
  * 以前整条链路只有 normalizeEvent，它第一行就把 notice 丢掉，于是：
  * 收发不对称（qq_poke 能戳出去，被戳时完全收不到），而且**静默丢弃**，
  * debug.log 一个字都没有，排查时会先怀疑 NapCat 没推事件。
@@ -447,7 +449,12 @@ export function segmentsText(message) {
  */
 export function normalizePoke(event, selfId) {
   try {
-    if (!event || event.post_type !== 'notice' || event.notice_type !== 'poke') return null;
+    if (!event || event.post_type !== 'notice') return null;
+    // OneBot v11 标准（NapCat / go-cqhttp）按两级上报：notice_type="notify" + sub_type="poke"。
+    // 保留 notice_type="poke" 兼容分支，同步上游 PR Applepinea/dsh-qq-access#8。
+    const isPoke = (event.notice_type === 'notify' && event.sub_type === 'poke')
+      || event.notice_type === 'poke';
+    if (!isPoke) return null;
     const me = String(selfId ?? '');
     if (!me || String(event.self_id ?? '') !== me) return null;
     const senderId = String(event.user_id ?? '');
